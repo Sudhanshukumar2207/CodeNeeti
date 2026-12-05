@@ -17,7 +17,7 @@ const config = {
   },
   html: {
     fullName: "CodeNeeti",
-    email: "contact@codeneeti.com",
+    email: "admin@codeneeti.com",
   },
 };
 

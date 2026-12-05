@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiArrowRight, FiChevronRight } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 /** Fades/slides children in once they scroll into view. */
 export function Reveal({ as: Tag = "div", delay = 0, className = "", style, children, ...rest }) {
@@ -95,5 +96,21 @@ export function CtaBand({
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** Floating WhatsApp button shown on every page. */
+export function WhatsAppFab() {
+  return (
+    <a
+      href="https://wa.me/919661542794?text=Hi%20CodeNeeti%2C%20I%27d%20like%20to%20discuss%20a%20project."
+      target="_blank"
+      rel="noopener noreferrer"
+      className="wa-fab"
+      aria-label="Chat with CodeNeeti on WhatsApp"
+    >
+      <FaWhatsapp />
+      <span className="wa-fab-dot" />
+    </a>
   );
 }

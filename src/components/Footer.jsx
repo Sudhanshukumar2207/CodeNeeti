@@ -16,7 +16,7 @@ const SERVICES = [
 const SOCIALS = [
   { href: "https://www.facebook.com/CodeNeeti1",  label: "Facebook",  icon: <FaFacebookF size={16} /> },
   { href: "https://www.instagram.com/codeneeti1", label: "Instagram", icon: <FaInstagram size={17} /> },
-  { href: "https://www.youtube.com/@CodeNeeti",   label: "YouTube",   icon: <FaYoutube size={17} /> },
+  { href: "https://www.youtube.com/@CodeNeeti1",   label: "YouTube",   icon: <FaYoutube size={17} /> },
   { href: "https://wa.me/919661542794",           label: "WhatsApp",  icon: <FaWhatsapp size={17} /> },
 ];
 
@@ -64,7 +64,7 @@ export default function Footer() {
           <div>
             <h4>Get in touch</h4>
             <ul>
-              <li><a href="mailto:info@codeneeti.com"><FiMail size={15} /> info@codeneeti.com</a></li>
+              <li><a href="mailto:admin@codeneeti.com"><FiMail size={15} /> admin@codeneeti.com</a></li>
               <li><a href="tel:+919661542794"><FiPhone size={15} /> +91 96615 42794</a></li>
               <li><span><FiMapPin size={15} /> Rajapur Pul, Patna, Bihar</span></li>
               <li><span><FiClock size={15} /> Mon–Sat, 9 AM – 7 PM</span></li>

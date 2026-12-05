@@ -67,16 +67,25 @@
 .btn-wa svg { color: #25D366; }
 .btn-wa:hover { border-color: rgba(37, 211, 102, 0.5); }
 .btn-wa:hover svg { transform: none; }
-.hero-checks {
-  list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem;
-}
+.hero-checks { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
 .hero-checks li {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.45rem 0.85rem; border-radius: 999px;
-  font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
-  background: #fff; border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-size: 0.92rem; font-weight: 600; color: var(--text-muted);
 }
-.hero-checks svg { color: var(--brand); }
+.hc-icon {
+  width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--brand);
+}
+.hc-icon svg { width: 16px; height: 16px; }
+
+/* Rotator progress dots */
+.rotator-dots { display: flex; gap: 6px; margin: -0.5rem 0 1.5rem; }
+.rotator-dots button {
+  width: 8px; height: 6px; border-radius: 99px; border: none; padding: 0; cursor: pointer;
+  background: var(--brand-soft-2);
+  transition: width 0.35s var(--ease), background 0.35s;
+}
+.rotator-dots button.active { width: 28px; background: var(--brand); }
 
 /* Orbit visual */
 .orbit {
@@ -169,6 +178,27 @@
   .stats-strip { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: none; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* ── Mobile hero: visual first, compact copy (BizNeeti-style) ── */
+@media (max-width: 960px) {
+  .rotator-dots { justify-content: center; }
+}
+@media (max-width: 680px) {
+  .hero { padding: calc(var(--nav-h) + 0.5rem) 0 3rem; }
+  .hero-inner { gap: 0.5rem; }
+  .hero-visual { order: -1; }
+  .orbit { --size: min(330px, 86vw); }
+  .hero-badge { display: none; }
+  .hero-title { font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1.12; margin-bottom: 1.1rem; }
+  .rotator-dots { margin: -0.25rem 0 1.25rem; }
+  .hero-lead { font-size: 0.98rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .hero-actions { flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .hero-actions .btn { width: 100%; padding: 0.95rem 1.25rem; }
+  .hero-checks { justify-content: center; gap: 0.6rem 1rem; }
+  .hero-checks li { font-size: 0.86rem; }
+  .stats-strip { margin-top: 2.25rem; }
+  .stat { padding: 1.25rem 0.75rem; }
 }
 
 /* Services */

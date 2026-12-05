@@ -62,6 +62,7 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
+            <span className="nav-toggle-label">{menuOpen ? "Close" : "Menu"}</span>
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>

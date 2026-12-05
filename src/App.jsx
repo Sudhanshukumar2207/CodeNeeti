@@ -1,7 +1,7 @@
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { ScrollToTop } from "./components/ui";
+import { ScrollToTop, WhatsAppFab } from "./components/ui";
 import Home from "./pages/Home";
 import AboutUs from "./pages/AboutUs";
 import WhyChooseUs from "./pages/WhyChooseUs";
@@ -48,6 +48,7 @@ export default function App() {
         </Routes>
       </main>
       {!isVrPage && <Footer />}
+      {!isVrPage && <WhatsAppFab />}
     </div>
   );
 }

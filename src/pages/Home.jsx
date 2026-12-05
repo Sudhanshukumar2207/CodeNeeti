@@ -51,25 +51,26 @@ const OUTER = [
 
 const INNER = ["Web", "AI", "Apps", "SEO"];
 
-/** Cycles through words with a slide-in animation. */
-function RotatingWord({ words, interval = 2200 }) {
+/** Index that cycles 0..count-1 every `interval` ms (paused for reduced-motion users). */
+function useRotation(count, interval = 2400) {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % words.length), interval);
+    const id = setInterval(() => setI((n) => (n + 1) % count), interval);
     return () => clearInterval(id);
-  }, [words.length, interval]);
-  return (
-    <span className="rotator">
-      <span key={i} className="rotator-word">{words[i]}</span>
-    </span>
-  );
+  }, [count, interval]);
+  return [i, setI];
 }
 
-const HIGHLIGHTS = ["Custom solutions, no templates", "On-time delivery", "Post-launch support"];
+const HIGHLIGHTS = [
+  { icon: <FiCpu />,       label: "Custom solutions" },
+  { icon: <FiCheck />,     label: "On-time delivery" },
+  { icon: <FiCompass />,   label: "Post-launch support" },
+];
 
 export default function Home() {
   const latest = sortByDate(POSTS).slice(0, 3);
+  const [wordIdx, setWordIdx] = useRotation(ROTATING.length);
 
   return (
     <>
@@ -94,9 +95,23 @@ export default function Home() {
             <Reveal delay={0.08}>
               <h1 className="h1 hero-title">
                 We build
-                <RotatingWord words={ROTATING} />
+                <span className="rotator">
+                  <span key={wordIdx} className="rotator-word">{ROTATING[wordIdx]}</span>
+                </span>
                 that grow your business
               </h1>
+              <div className="rotator-dots" aria-label="What we build">
+                {ROTATING.map((w, n) => (
+                  <button
+                    key={w}
+                    type="button"
+                    className={n === wordIdx ? "active" : ""}
+                    aria-label={w}
+                    aria-pressed={n === wordIdx}
+                    onClick={() => setWordIdx(n)}
+                  />
+                ))}
+              </div>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="lead hero-lead">
@@ -115,7 +130,7 @@ export default function Home() {
             <Reveal delay={0.32}>
               <ul className="hero-checks">
                 {HIGHLIGHTS.map((h) => (
-                  <li key={h}><FiCheck /> {h}</li>
+                  <li key={h.label}><span className="hc-icon">{h.icon}</span> {h.label}</li>
                 ))}
               </ul>
             </Reveal>
