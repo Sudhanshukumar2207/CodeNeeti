@@ -45,6 +45,7 @@ export default function WhyChooseUs() {
           name="description"
           content="Discover why businesses choose CodeNeeti for website development, mobile apps and AI automation solutions."
         />
+        <link rel="canonical" href="https://codeneeti.com/why" />
       </Helmet>
 
       <PageHero

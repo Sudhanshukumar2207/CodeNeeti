@@ -116,6 +116,7 @@ export default function ContactUs() {
           name="description"
           content="Contact CodeNeeti for website development, app development, AI automation and training services."
         />
+        <link rel="canonical" href="https://codeneeti.com/contact" />
       </Helmet>
 
       <PageHero

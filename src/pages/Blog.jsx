@@ -26,6 +26,7 @@ export default function Blog() {
           name="description"
           content="Read the latest articles on web development, AI automation, SEO and technology from CodeNeeti."
         />
+        <link rel="canonical" href="https://codeneeti.com/blog" />
       </Helmet>
 
       <PageHero

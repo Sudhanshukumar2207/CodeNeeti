@@ -45,6 +45,7 @@ export default function OurTeam() {
           name="description"
           content="Meet the talented team behind CodeNeeti and our expertise in web development and technology training."
         />
+        <link rel="canonical" href="https://codeneeti.com/team" />
       </Helmet>
 
       <PageHero

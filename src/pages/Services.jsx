@@ -114,7 +114,7 @@ export default function Services() {
         <title>Our Services | Digital Marketing, Web & App Development | CodeNeeti</title>
         <meta
           name="description"
-          content="CodeNeeti offers Social Media Marketing, SEO, Google & Meta Ads, Lead Generation, Branding, Website & App Development, Software, HRMS, Business & WhatsApp Automation and Tech Training."
+          content="Social media marketing, SEO, Google & Meta Ads, website & app development, HRMS, WhatsApp automation and tech training, all from one team at CodeNeeti."
         />
         <link rel="canonical" href="https://codeneeti.com/services" />
       </Helmet>

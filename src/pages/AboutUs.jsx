@@ -25,6 +25,7 @@ export default function AboutUs() {
           name="description"
           content="Learn more about CodeNeeti, our mission, vision and commitment to quality web and app development services."
         />
+        <link rel="canonical" href="https://codeneeti.com/about" />
       </Helmet>
 
       <PageHero

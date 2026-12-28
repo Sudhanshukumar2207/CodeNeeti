@@ -103,6 +103,7 @@ export default function Home() {
           name="description"
           content="CodeNeeti provides Web Development, App Development, Digital Marketing, AI Automation and Tech Training services."
         />
+        <link rel="canonical" href="https://codeneeti.com/" />
       </Helmet>
 
       {/* ── HERO ── */}
