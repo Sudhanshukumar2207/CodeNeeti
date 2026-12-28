@@ -6,6 +6,7 @@ import logo from "../assets/Codeneeti_logo-removebg.png";
 const NAV_ITEMS = [
   { label: "Home",          to: "/"      },
   { label: "About",         to: "/about" },
+  { label: "Services",      to: "/services" },
   { label: "Why Us",        to: "/why"   },
   { label: "Team",          to: "/team"  },
   { label: "Blog",          to: "/blog"  },

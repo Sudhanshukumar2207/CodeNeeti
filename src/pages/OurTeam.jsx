@@ -1,29 +1,39 @@
 import { Helmet } from "react-helmet-async";
 import { FiArrowRight } from "react-icons/fi";
-import sudhanshuPhoto from "../assets/sudhanshu.jpg";
-import vickyPhoto from "../assets/vicky.png";
-import dhanrajPhoto from "../assets/dhanraj.png";
-import rishuPhoto from "../assets/rishu.png";
-import himanshuPhoto from "../assets/himanshu.png";
-import aryanPhoto from "../assets/aryan.png";
-import kesherPhoto from "../assets/kesher.png";
+import sudhanshuPhoto from "../assets/co-founder.jpeg";
+import sunnyPhoto from "../assets/sunny.jpeg";
+import vickyPhoto from "../assets/vicky.jpg";
+import dhanrajPhoto from "../assets/dhanraj.jpg";
+import rishuPhoto from "../assets/rishu.jpg";
+import nitishPhoto from "../assets/nitish.jpg";
+import nikeePhoto from "../assets/nikee.jpg";
+import kesherPhoto from "../assets/kesher.jpg";
 import { Reveal, SectionHead, PageHero } from "../components/ui";
 
-const FOUNDER = {
-  name: "Sudhanshu Kumar",
-  role: "CEO & Founder",
-  skills: ["Leadership", "Strategy", "Web & App Vision"],
-  photo: sudhanshuPhoto,
-  bio: "A visionary leader driving CodeNeeti forward with innovation, experience, and a commitment to both digital products and developer growth.",
-};
+const FOUNDERS = [
+  {
+    name: "Sudhanshu Kumar",
+    role: "Co-Founder & CEO",
+    photo: sudhanshuPhoto,
+    skills: ["Leadership", "Strategy", "Web & App Vision"],
+    bio: "A visionary leader driving CodeNeeti forward with innovation, experience, and a commitment to both digital products and developer growth.",
+  },
+  {
+    name: "Sunny Kumar",
+    role: "Co-Founder & MEO",
+    photo: sunnyPhoto,
+    skills: ["Leadership", "Communication", "Teamwork"],
+    bio: "A strategic leader focused on business growth, effective management, and building meaningful relationships that drive long-term success.",
+  },
+];
 
 const TEAM = [
-  { name: "Himanshu Kumar", role: "Training Head",        skills: ["Python", "DSA", "Web Basics"],                     photo: himanshuPhoto, bio: "Dedicated educator who has trained 200+ students with a practical, project-based approach." },
-  { name: "Aryan Vaihav",   role: "Marketing Head",       skills: ["Brand Strategy", "Growth", "Digital Campaigns"],   photo: aryanPhoto,    bio: "Drives brand visibility and positions CodeNeeti as the go-to choice for tech solutions and training." },
-  { name: "Kesher Tirkey",  role: "Full Stack Developer", skills: ["React", "Node.js", "MongoDB"],                       photo: kesherPhoto,   bio: "Builds polished full-stack solutions that connect beautiful interfaces with robust backend systems." },
-  { name: "Dhanraj Kumar",  role: "App Developer",        skills: ["Flutter", "React Native", "Firebase"],              photo: dhanrajPhoto,  bio: "Mobile-first developer crafting smooth, performant apps for both iOS and Android platforms." },
-  { name: "Vicky Kumar",    role: "Backend Developer",    skills: ["Node.js", "Express", "SQL/NoSQL"],                  photo: vickyPhoto,    bio: "Designs secure and scalable server-side architectures that power seamless digital experiences." },
-  { name: "Rishu Vaihav",   role: "UI/UX Designer",       skills: ["Figma", "CSS", "Prototyping"],                      photo: rishuPhoto,    bio: "Creative designer who transforms complex problems into beautiful, intuitive user experiences." },
+  { name: "Kesher Tirkey",  role: "HR & Operations Manager", skills: ["Recruitment", "Team Management", "Operations"],     photo: kesherPhoto,   bio: "Leads hiring and team support while keeping day-to-day operations running smoothly across CodeNeeti." },
+  { name: "Nikee Singh",    role: "Accountant",           skills: ["Accounting", "GST & Taxation", "Tally"],            photo: nikeePhoto,    bio: "Keeps CodeNeeti's finances accurate and organised, managing accounts, billing and compliance with care." },
+  { name: "Dhanraj Kumar",  role: "Web & App Developer",    skills: ["React", "Flutter", "Node.js"],                        photo: dhanrajPhoto,  bio: "Builds fast, responsive websites and smooth mobile apps for Android and iOS, from idea to launch." },
+  { name: "Nitish Yadav",   role: "Content Creator",      skills: ["Video Content", "Reels", "Storytelling"],           photo: nitishPhoto,   bio: "Creates engaging videos, reels and stories that bring the CodeNeeti brand to life across social media." },
+  { name: "Rishu Vaihav",   role: "Video Editor",           skills: ["Premiere Pro", "After Effects", "Reels Editing"],     photo: rishuPhoto,    bio: "Turns raw footage into engaging videos, reels and ads with clean cuts, motion graphics and storytelling." },
+  { name: "Vicky Kumar",    role: "Graphic Designer",       skills: ["Photoshop", "Illustrator", "Canva"],                  photo: vickyPhoto,    bio: "Designs eye-catching social media creatives, brand visuals and marketing graphics that stand out." },
 ];
 
 export default function OurTeam() {
@@ -46,20 +56,27 @@ export default function OurTeam() {
 
       <section className="section">
         <div className="container">
-          {/* Founder */}
-          <Reveal className="card founder-card">
-            <div className="founder-photo">
-              <img src={FOUNDER.photo} alt={FOUNDER.name} loading="lazy" />
-            </div>
-            <div className="founder-body">
-              <span className="chip chip-accent">{FOUNDER.role}</span>
-              <h2 className="h2" style={{ marginTop: "1rem" }}>{FOUNDER.name}</h2>
-              <p className="lead">{FOUNDER.bio}</p>
-              <div className="chips">
-                {FOUNDER.skills.map((s) => <span className="chip" key={s}>{s}</span>)}
-              </div>
-            </div>
-          </Reveal>
+          <div className="founders-grid">
+            {FOUNDERS.map((founder) => (
+              <Reveal key={founder.name} className="card founder-card">
+                <div className="founder-portrait">
+                  <div className="founder-photo">
+                    <img src={founder.photo} alt={founder.name} loading="lazy" />
+                  </div>
+                  <span className="chip chip-accent">{founder.role}</span>
+                </div>
+                <div className="founder-body">
+                  <h2 className="h2">{founder.name}</h2>
+                  <p className="lead">{founder.bio}</p>
+                  <div className="chips">
+                    {founder.skills.map((skill) => (
+                      <span className="chip" key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
           <SectionHead
             center
@@ -67,7 +84,7 @@ export default function OurTeam() {
             title={<>The minds behind <span className="grad-text">the work</span></>}
           />
 
-          <div className="grid grid-3">
+          <div className="team-grid">
             {TEAM.map((m, i) => (
               <Reveal key={m.name} delay={(i % 3) * 0.08} className="card card-hover member-card">
                 <div className="member-photo">

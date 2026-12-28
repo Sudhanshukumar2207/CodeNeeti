@@ -5,6 +5,7 @@ import { ScrollToTop, WhatsAppFab } from "./components/ui";
 import Home from "./pages/Home";
 import AboutUs from "./pages/AboutUs";
 import WhyChooseUs from "./pages/WhyChooseUs";
+import Services from "./pages/Services";
 import OurTeam from "./pages/OurTeam";
 import ContactUs from "./pages/ContactUs";
 import Blog from "./pages/Blog";
@@ -38,6 +39,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/why" element={<WhyChooseUs />} />
           <Route path="/team" element={<OurTeam />} />
           <Route path="/contact" element={<ContactUs />} />

@@ -4,13 +4,16 @@ import { FiMail, FiPhone, FiMapPin, FiClock } from "react-icons/fi";
 import logo from "../assets/Codeneeti_logo-removebg.png";
 
 const LINKS = [
-  ["Home", "/"], ["About Us", "/about"], ["Why Choose Us", "/why"],
+  ["Home", "/"], ["About Us", "/about"], ["Services", "/services"], ["Why Choose Us", "/why"],
   ["Our Team", "/team"], ["Blog", "/blog"], ["Contact Us", "/contact"],
 ];
 
 const SERVICES = [
-  "Web Development", "App Development", "AI Automation",
-  "SEO & Digital Marketing", "Tech Training",
+  ["Web & App Development", "/services#development"],
+  ["Business & WhatsApp Automation", "/services#development"],
+  ["Digital Marketing", "/services#marketing"],
+  ["SEO & Google Ads", "/services#marketing"],
+  ["Tech Training", "/services#training"],
 ];
 
 const SOCIALS = [
@@ -55,8 +58,8 @@ export default function Footer() {
           <div>
             <h4>Services</h4>
             <ul>
-              {SERVICES.map((s) => (
-                <li key={s}><Link to="/contact">{s}</Link></li>
+              {SERVICES.map(([label, to]) => (
+                <li key={label}><Link to={to}>{label}</Link></li>
               ))}
             </ul>
           </div>

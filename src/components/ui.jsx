@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiArrowRight, FiChevronRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
@@ -6,20 +6,22 @@ import { FaWhatsapp } from "react-icons/fa";
 /** Fades/slides children in once they scroll into view. */
 export function Reveal({ as: Tag = "div", delay = 0, className = "", style, children, ...rest }) {
   const ref = useRef(null);
+  // Kept in state (not added via classList) so a re-render with a new className can't drop "in"
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) { el.classList.add("in"); return; }
+    if (!("IntersectionObserver" in window)) { setShown(true); return; }
     // Already on screen at mount (e.g. hero): show right away, don't wait for the observer
     if (el.getBoundingClientRect().top < window.innerHeight) {
-      const raf = requestAnimationFrame(() => el.classList.add("in"));
+      const raf = requestAnimationFrame(() => setShown(true));
       return () => cancelAnimationFrame(raf);
     }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("in");
+          setShown(true);
           io.disconnect();
         }
       },
@@ -30,7 +32,12 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ "--d": `${delay}s`, ...style }} {...rest}>
+    <Tag
+      ref={ref}
+      className={`reveal ${shown ? "in" : ""} ${className}`}
+      style={{ "--d": `${delay}s`, ...style }}
+      {...rest}
+    >
       {children}
     </Tag>
   );

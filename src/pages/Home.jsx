@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   FiArrowRight, FiGlobe, FiSmartphone, FiCpu, FiTrendingUp, FiBookOpen, FiCompass,
-  FiCheck, FiClock,
+  FiCheck, FiClock, FiCode,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { SiReact, SiNodedotjs, SiFlutter, SiGoogle, SiOpenai, SiMongodb, SiFigma, SiNextdotjs } from "react-icons/si";
@@ -19,6 +19,29 @@ const SERVICES = [
   { icon: <FiTrendingUp />, title: "SEO & Digital Marketing", desc: "Rank higher on Google, grow organic traffic and get more leads with result-driven SEO strategies." },
   { icon: <FiBookOpen />,   title: "Tech Training",     desc: "Hands-on, project-based training for students and beginners, from fundamentals to job-ready skills." },
   { icon: <FiCompass />,    title: "IT Consultation",   desc: "Expert guidance to plan, build and scale your digital product with the right technology stack." },
+];
+
+const SERVICE_CATEGORIES = [
+  {
+    icon: <FiCode />,
+    title: "Development & Technology",
+    to: "/services#development",
+    desc: "End-to-end technology solutions that digitise, automate and scale your business.",
+    items: [
+      "Website Development", "App Development", "Software Development", "HRMS",
+      "Business Automation", "WhatsApp Automation", "Custom Tech Solutions",
+    ],
+  },
+  {
+    icon: <FiTrendingUp />,
+    title: "Marketing Services",
+    to: "/services#marketing",
+    desc: "All digital marketing services to grow your brand, reach the right audience and generate quality leads.",
+    items: [
+      "Social Media Marketing", "Performance Marketing", "SEO", "Google Ads",
+      "Meta Ads", "Lead Generation", "Branding", "Content Marketing",
+    ],
+  },
 ];
 
 const STATS = [
@@ -78,7 +101,7 @@ export default function Home() {
         <title>CodeNeeti | Web & App Development Company</title>
         <meta
           name="description"
-          content="CodeNeeti provides Web Development, App Development, AI Automation and Tech Training services."
+          content="CodeNeeti provides Web Development, App Development, Digital Marketing, AI Automation and Tech Training services."
         />
       </Helmet>
 
@@ -193,6 +216,30 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          <div className="grid grid-2 service-categories">
+            {SERVICE_CATEGORIES.map((c, i) => (
+              <Reveal key={c.title} delay={i * 0.08} className="card card-hover service-category">
+                <div className="service-category-head">
+                  <div className="icon-tile">{c.icon}</div>
+                  <h3 className="h3">{c.title}</h3>
+                </div>
+                <p>{c.desc}</p>
+                <div className="chips">
+                  {c.items.map((item) => <span className="chip" key={item}>{item}</span>)}
+                </div>
+                <Link to={c.to} className="link-arrow service-link">
+                  Explore services <FiArrowRight />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="services-more">
+            <Link to="/services" className="btn btn-primary btn-lg">
+              View all services <FiArrowRight />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
